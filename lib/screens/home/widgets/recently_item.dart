@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+import 'package:islami_c17/core/app_colors.dart';
+import 'package:islami_c17/models/sura_model.dart';
+
+class RecentlyItem extends StatelessWidget {
+  SuraModel model;
+   RecentlyItem({super.key,required this.model});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+     width: 250,
+      height: 120,
+      padding: EdgeInsets.symmetric(horizontal: 8,vertical: 16),
+      decoration: BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(model.nameArabic,style: TextStyle(fontSize: 24,fontWeight: FontWeight.bold,
+                color: Colors.black),),
+                SizedBox(
+                  height: 8,
+                ),
+                Text(model.nameEnglish,
+                  maxLines: 1,
+                  style: TextStyle(fontSize: 24,fontWeight: FontWeight.bold,
+                    color: Colors.black),),
+                Text("${model.versesCount} Verses",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,
+                    color: Colors.black),),
+              ],
+            ),
+          ),Expanded(child: Image.asset("assets/images/recent.png")),
+        ],
+      ),
+    );
+  }
+}
